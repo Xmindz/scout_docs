@@ -1,0 +1,100 @@
+site_name: Scout
+site_description: A home rover you talk to — documentation and build log
+site_url: https://xmindz.github.io/scout_docs/
+repo_url: https://github.com/Xmindz/scout_docs
+repo_name: Xmindz/scout_docs
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - content.action.edit
+    - search.highlight
+    - search.suggest
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    logo: material/robot-mower-outline
+    repo: fontawesome/brands/github
+
+# The README is the landing page; hooks.py serves it as index.md and fixes
+# links so the same Markdown works both on GitHub and on the site.
+hooks:
+  - hooks.py
+
+plugins:
+  - search
+  - blog:
+      blog_dir: blog
+      blog_toc: true
+      post_date_format: long
+      post_url_format: "{date}/{slug}"
+      archive_name: Archive
+      categories_name: Categories
+  - tags
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Docs:
+      - 1. System architecture: 01-architecture.md
+      - 2. The agent: 02-ai-agent.md
+      - 3. Voice interaction: 03-voice.md
+      - 4. Perception and vision: 04-perception.md
+      - 5. Navigation and autonomy: 05-navigation.md
+      - 6. Robot platform: 06-platform.md
+      - 7. Motion firmware: 07-firmware.md
+      - 8. Hardware: 08-hardware.md
+      - 9. Safety, reliability and limits: 09-safety-and-limits.md
+      - 10. Technology and glossary: 10-technology.md
+  - Updates:
+      - blog/index.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Xmindz
